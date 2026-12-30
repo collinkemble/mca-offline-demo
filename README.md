@@ -12,6 +12,7 @@ Use → to advance and ← to step back. You can mix clicks and arrow keys. → 
 | # | Step | Reference |
 |---|------|-----------|
 | 1 | Marketing app Home (scroll for Flows, Recent Activity, Campaign Flows, Scheduled Flows) | `reference/01-home.png`, `reference/02-home-scroll.png` |
+| 2 | Campaigns list view, Recently Viewed (click the Campaigns tab, or Go to Campaigns / View All Campaigns on Home) | `reference/03-campaigns.png` |
 
 ## Hosting (Heroku)
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL.
