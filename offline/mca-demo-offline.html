@@ -175,8 +175,8 @@
   @keyframes compIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
   .ag-title{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;background:linear-gradient(90deg,#8a3ffc,#b84ce8 55%,#d65ddc);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
   .ag-sub{margin:8px 0 22px;font-size:14px;color:#555}
-  .ag-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
-  .ag-tile{display:flex;align-items:center;gap:12px;height:66px;padding:0 16px 0 14px;border:1px solid #e6e3ee;border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+  .ag-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;text-align:left}
+  .ag-tile{min-width:0;display:flex;align-items:center;gap:12px;height:66px;padding:0 16px 0 14px;border:1px solid #e6e3ee;border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
   .ag-tile.dashed{border-style:dashed;border-color:#d9d4e5;background:#fdfcff}
   .ag-tile:hover{border-color:#c59af3;box-shadow:0 1px 6px rgba(140,90,220,.12)}
   .ag-ic{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;flex:none}
@@ -193,7 +193,7 @@
   .ag-box:focus-within{border-color:#b98af0;box-shadow:0 0 0 3px rgba(150,100,240,.12)}
   .ag-send{position:absolute;right:16px;bottom:12px;width:36px;height:36px;border-radius:50%;background:#bdbdbd;display:grid;place-items:center;transition:background .2s}
   .ag-send svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .ag-send.ready{background:linear-gradient(135deg,#8a3ffc,#c74fe2)}
+  .ag-send.ready{background:#181818}
   .ag-foot{margin:12px 0 0;font-size:12px;color:#181818}
 
   /* ---------- modal: Briefs ---------- */
@@ -371,7 +371,7 @@
     <h2 class="ag-title">Let's build your next agentic campaign.</h2>
     <p class="ag-sub">Describe your campaign and let AI create and optimize it.</p>
     <div class="ag-tiles">
-      <button class="ag-tile dashed" id="ag-brief" data-go-step="3"><span class="ag-ic lav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="ag-tt"><small>BRIEF</small><b>Add</b></span><svg class="ag-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="ag-tile dashed" id="ag-brief" data-go-step="3"><span class="ag-ic lav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="ag-tt"><small>BRIEF</small><b id="ag-brief-val">Add</b></span><svg class="ag-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button class="ag-tile" id="ag-bu"><span class="ag-ic mint"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V8l6-3v16M12 9h6v12M8.5 11v1M8.5 15v1M15 13v1M15 17v1"/></svg></span><span class="ag-tt"><small>BUSINESS UNIT</small><b>Northern Trail Outfitters</b></span><svg class="ag-go dd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
     <div class="ag-box"><textarea id="ag-input" placeholder="Describe your campaign..." rows="3"></textarea><button class="ag-send" id="ag-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -393,7 +393,7 @@
         <div class="bd" id="brief-detail"><div class="bd-top"><h3>NTO Lapsed Customer Re-engagement</h3><div class="bd-meta">Updated <span data-dmy="-1"></span>, 10:16 am · Modified by Aubrey Kemble</div><span class="bd-chip"><i></i><i></i>NTO Lapsed Customer Re-engagement</span><p class="bd-desc">Re-engage lapsed NTO customers with a 20% TRAIL20 comeback offer across email and SMS. Goal: Increase Orders (Order Revenue), target $25,000 in order revenue within 30 days.</p></div><div class="bd-sec"><div class="bd-lab">Strategy</div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.3"/></svg></span><div class="bx-tx"><b>Primary Campaign Goal</b><p>Increase Orders (Order Revenue): win back lapsed Northern Trail Outfitters customers and drive their first purchase in over six months with a time-bound comeback offer.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-5M12 16V8M16 16v-3"/></svg></span><div class="bx-tx"><b>Primary KPI</b><p>Business goal: Increase Orders (Order Revenue). Target value: $25,000 in order revenue within 30 days of launch, measured from orders that redeem TRAIL20.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></span><div class="bx-tx"><b>Campaign Priority</b><p>Focus on re-engagement communications for customers who have not interacted in the longest time first, then widen to customers lapsed 6–12 months.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div><div class="bd-lab" style="margin-top:26px">Audience</div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.6c1.6.7 2.6 2.6 3 5.4"/></svg></span><div class="bx-tx"><b>Target Audience Profile</b><p>The target audience consists of customers who have not engaged with the brand for at least six months but previously bought outdoor apparel, footwear or gear from NTO.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.6 5.6"/></svg></span><div class="bx-tx"><b>Audience Segment</b><p>Lapsed customers with prior brand interest, refreshed daily from Data Cloud, excluding customers who purchased in the last 180 days.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div><div class="bd-lab" style="margin-top:26px">Execution</div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div class="bx-tx"><b>Channels</b><p>Email first, with an SMS reminder 3 days later for customers who opted in to SMS and haven’t opened the email.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span><div class="bx-tx"><b>Offer</b><p>20% off the next order with code TRAIL20, valid online and in store. Excludes sale items.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div><div class="bx-row"><span class="bx-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div class="bx-tx"><b>Timing</b><p>Launch next week and run for 30 days; send the final reminder 48 hours before the offer ends.</p></div><svg class="bx-ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
       </div>
     </div>
-    <div class="mf"><button class="pill" id="briefs-close">Close</button><button class="pill dark" id="briefs-use" disabled>Use this brief<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    <div class="mf"><button class="pill" id="briefs-close">Close</button><button class="pill dark" id="briefs-use" data-go-step="4" disabled>Use this brief<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
   </div>
 </div>
 
@@ -458,12 +458,38 @@ document.addEventListener('click', e => {
 });
 document.querySelectorAll('[data-dmy]').forEach(el => { const d = new Date(); d.setDate(d.getDate() + +el.dataset.dmy); el.textContent = d.toLocaleDateString('en-GB'); });
 
+// ---------- composer: brief + simulated typing (click the box, press any key) ----------
+const PROMPT = 'Create an email and SMS campaign from this brief.';
+function setBrief(on) { q('#ag-brief-val').textContent = on ? 'NTO Lapsed Customer Re-engagement' : 'Add'; }
+let typing = false, skipType = false;
+async function typePrompt(alive = () => true) {
+  const el = q('#ag-input');
+  if (typing || el.value === PROMPT) return;
+  typing = true; skipType = false; el.focus(); el.value = '';
+  for (const c of PROMPT) {
+    if (!alive() || skipType) break;
+    el.value += c; agReady();
+    await wait(34 + Math.random() * 40 + (c === ' ' ? 30 : 0));
+  }
+  if (alive() || skipType) el.value = PROMPT;
+  typing = false; agReady();
+  if (STEP < 5) STEP = 5;
+}
+q('#ag-input').addEventListener('keydown', e => {
+  if (e.key.startsWith('Arrow') || e.key === 'Tab' || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  if (typing) skipType = true; else typePrompt();
+});
+q('#ag-input').addEventListener('beforeinput', e => e.preventDefault());
+
 // ---------- steps ----------
 const STEPS = [
   /* 0 */ { screen: 'home', set: () => { briefs(false); q('#page').scrollTop = 0; } },
   /* 1 */ { screen: 'campaigns', press: '.tab[data-nav="campaigns"]', set: () => { briefs(false); q('#lvtable').scrollTop = 0; } },
-  /* 2 */ { screen: 'agentic', press: '#btn-agentic', set: () => { briefs(false); q('#ag-input').value = ''; agReady(); } },
-  /* 3 */ { screen: 'agentic', press: '#ag-brief', set: () => briefs(true, true), play: a => openBriefs(a) },
+  /* 2 */ { screen: 'agentic', press: '#btn-agentic', set: () => { briefs(false); setBrief(false); q('#ag-input').value = ''; agReady(); } },
+  /* 3 */ { screen: 'agentic', press: '#ag-brief', set: () => { setBrief(false); q('#ag-input').value = ''; agReady(); briefs(true, true); }, play: a => openBriefs(a) },
+  /* 4 */ { screen: 'agentic', press: '#briefs-use', set: () => { briefs(false); setBrief(true); q('#ag-input').value = ''; agReady(); } },
+  /* 5 */ { screen: 'agentic', press: '#ag-input', set: () => { briefs(false); setBrief(true); q('#ag-input').value = PROMPT; agReady(); }, play: a => typePrompt(a) },
 ];
 function setStep(i) {                       // jump straight to step i (← key, restart, links)
   RUN++; STEP = i;
@@ -471,6 +497,7 @@ function setStep(i) {                       // jump straight to step i (← key,
   syncUrl();
 }
 async function playStep(i) {                // move forward to step i: click highlight, then animate
+  if (typing) skipType = true;
   const my = ++RUN, alive = () => my === RUN, s = STEPS[i];
   if (s.press) { const el = q(s.press); if (el) { await revealForClick(el); if (!alive()) return; el.classList.add('kb-press'); await wait(260); el.classList.remove('kb-press'); } }
   if (!alive()) return;
@@ -490,9 +517,10 @@ document.addEventListener('mousemove', e => {
 });
 addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+  if (e.target.closest && e.target.closest('input, textarea, [contenteditable]') && e.target.id !== 'ag-input') return;
   e.preventDefault();
   document.body.classList.add('kb-mode');
+  if (e.key === 'ArrowLeft' && document.activeElement && document.activeElement.id === 'ag-input') document.activeElement.blur();
   if (e.key === 'ArrowRight') STEP >= STEPS.length - 1 ? setStep(0) : playStep(STEP + 1);
   else if (STEP > 0) setStep(STEP - 1);
 });
