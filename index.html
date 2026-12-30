@@ -274,6 +274,14 @@
   .ag-chat .on{opacity:1;animation:fadeUp .35s ease-out}
   @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .ag-send:disabled{cursor:default}
+
+  .ag-ans{display:none;margin-top:12px}
+  .ag-card{background:#fff;border:1px solid #e1dde9;border-radius:10px;padding:14px 16px;font-size:13.5px;color:#181818;margin-bottom:16px}
+  .composer.done .ag-gen{display:none}
+  .composer.done .ag-ans{display:block}
+  .composer.done .ag-ans .ag-card{animation:fadeUp .35s ease-out both}
+  .composer.done .ag-ans .ag-card+.ag-card{animation-delay:.35s}
+  .composer.done .ag-chat{padding-bottom:4px}
   /* ---------- arrow-key walkthrough ---------- */
   .kb-press{box-shadow:0 0 0 3px rgba(1,118,211,.45)!important;border-radius:4px;transition:box-shadow .12s}
   body.kb-mode > *{pointer-events:none!important}
@@ -390,7 +398,7 @@
       <button class="ag-tile dashed" id="ag-brief" data-go-step="3"><span class="ag-ic lav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="ag-tt"><small>BRIEF</small><b id="ag-brief-val">Add</b></span><svg class="ag-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button class="ag-tile" id="ag-bu"><span class="ag-ic mint"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V8l6-3v16M12 9h6v12M8.5 11v1M8.5 15v1M15 13v1M15 17v1"/></svg></span><span class="ag-tt"><small>BUSINESS UNIT</small><b>Northern Trail Outfitters</b></span><svg class="ag-go dd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
-    <div class="ag-chat" id="ag-chat"><div class="ag-msg" id="ag-msg">Create an email and SMS campaign from this brief.</div><div class="ag-gen" id="ag-gen"><div class="ag-gh"><span class="ag-ring"></span>Generating...</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Analyzing brief and channels</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Defining audience segments</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Selecting content options</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Configuring delivery schedule</div></div></div>
+    <div class="ag-chat" id="ag-chat"><div class="ag-msg" id="ag-msg">Create an email and SMS campaign from this brief.</div><div class="ag-gen" id="ag-gen"><div class="ag-gh"><span class="ag-ring"></span>Generating...</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Analyzing brief and channels</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Defining audience segments</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Selecting content options</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Configuring delivery schedule</div></div><div class="ag-ans" id="ag-ans"><div class="ag-card">Updated the channel mix.</div><div class="ag-card">What is the message budget?</div></div></div>
     <div class="ag-box"><textarea id="ag-input" placeholder="Describe your campaign..." rows="3"></textarea><button class="ag-send" id="ag-send" aria-label="Send" data-go-step="6"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     <p class="ag-foot">This tool uses generative AI. Review for accuracy before publishing.</p>
   </div>
@@ -479,8 +487,10 @@ document.querySelectorAll('[data-dmy]').forEach(el => { const d = new Date(); d.
 const PROMPT = 'Create an email and SMS campaign from this brief.';
 function setBrief(on) { q('#ag-brief-val').textContent = on ? 'NTO Lapsed Customer Re-engagement' : 'Add'; }
 let typing = false, skipType = false;
+const BUDGET = '10,000';
+const typeText = () => q('#composer').classList.contains('done') ? BUDGET : PROMPT;
 async function typePrompt(alive = () => true) {
-  const el = q('#ag-input');
+  const el = q('#ag-input'), PROMPT = typeText();
   if (typing || el.value === PROMPT) return;
   typing = true; skipType = false; el.focus(); el.value = '';
   for (const c of PROMPT) {
@@ -490,7 +500,7 @@ async function typePrompt(alive = () => true) {
   }
   if (alive() || skipType) el.value = PROMPT;
   typing = false; agReady();
-  if (STEP < 5) STEP = 5;
+  const st = PROMPT === BUDGET ? 7 : 5; if (STEP < st) STEP = st;
 }
 q('#ag-input').addEventListener('keydown', e => {
   if (e.key.startsWith('Arrow') || e.key === 'Tab' || e.metaKey || e.ctrlKey) return;
@@ -500,8 +510,10 @@ q('#ag-input').addEventListener('keydown', e => {
 q('#ag-input').addEventListener('beforeinput', e => e.preventDefault());
 
 // ---------- composer: send -> generating ----------
-function chat(on, n = 99) {          // n = how many parts are visible (message, generating line, then each check)
+function chat(on, n = 99, done = false) {   // n = how many parts are visible (message, generating line, then each check)
   q('#composer').classList.toggle('chatting', on);
+  q('#composer').classList.toggle('done', on && done);
+  q('#ag-input').placeholder = on && done ? 'Enter budget amount' : 'Describe your campaign...';
   const parts = [q('#ag-msg'), q('.ag-gh'), ...document.querySelectorAll('.ag-ck')];
   parts.forEach((el, i) => el.classList.toggle('on', on && i < n));
   if (on) { q('#ag-input').value = ''; q('#ag-input').blur(); agReady(); }
@@ -510,6 +522,7 @@ async function sendPrompt(alive) {
   chat(true, 1);
   await wait(500); if (!alive()) return; chat(true, 2);
   for (let k = 3; k <= 6; k++) { await wait(900); if (!alive()) return; chat(true, k); }
+  await wait(1100); if (!alive()) return; chat(true, 99, true);
 }
 
 // ---------- steps ----------
@@ -520,7 +533,8 @@ const STEPS = [
   /* 3 */ { screen: 'agentic', press: '#ag-brief', set: () => { chat(false); setBrief(false); q('#ag-input').value = ''; agReady(); briefs(true, true); }, play: a => openBriefs(a) },
   /* 4 */ { screen: 'agentic', press: '#briefs-use', set: () => { chat(false); briefs(false); setBrief(true); q('#ag-input').value = ''; agReady(); } },
   /* 5 */ { screen: 'agentic', press: '#ag-input', set: () => { briefs(false); chat(false); setBrief(true); q('#ag-input').value = PROMPT; agReady(); }, play: a => typePrompt(a) },
-  /* 6 */ { screen: 'agentic', press: '#ag-send', set: () => { briefs(false); setBrief(true); chat(true); }, play: a => sendPrompt(a) },
+  /* 6 */ { screen: 'agentic', press: '#ag-send', set: () => { briefs(false); setBrief(true); chat(true, 99, true); }, play: a => sendPrompt(a) },
+  /* 7 */ { screen: 'agentic', press: '#ag-input', set: () => { briefs(false); setBrief(true); chat(true, 99, true); q('#ag-input').value = BUDGET; agReady(); }, play: a => typePrompt(a) },
 ];
 function setStep(i) {                       // jump straight to step i (← key, restart, links)
   RUN++; STEP = i;
