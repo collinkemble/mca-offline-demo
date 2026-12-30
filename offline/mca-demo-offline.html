@@ -275,6 +275,15 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .ag-send:disabled{cursor:default}
 
+  .ag-chat{max-height:calc(100vh - 91px - 240px);overflow:auto;scrollbar-width:thin}
+  .ag-t2{display:none}
+  .composer.t2 .ag-t2{display:block}
+  .ag-t2 .ag-msg{margin-top:4px;margin-bottom:12px}
+  .ag-t2 .ag-card{margin-bottom:0}
+  .ag-gen2{margin-top:26px}
+  .ag-t2 .t2p{opacity:0}
+  .ag-t2 .t2p.on{opacity:1;animation:fadeUp .35s ease-out}
+
   .ag-ans{display:none;margin-top:12px}
   .ag-card{background:#fff;border:1px solid #e1dde9;border-radius:10px;padding:14px 16px;font-size:13.5px;color:#181818;margin-bottom:16px}
   .composer.done .ag-gen{display:none}
@@ -398,8 +407,8 @@
       <button class="ag-tile dashed" id="ag-brief" data-go-step="3"><span class="ag-ic lav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="ag-tt"><small>BRIEF</small><b id="ag-brief-val">Add</b></span><svg class="ag-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button class="ag-tile" id="ag-bu"><span class="ag-ic mint"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V8l6-3v16M12 9h6v12M8.5 11v1M8.5 15v1M15 13v1M15 17v1"/></svg></span><span class="ag-tt"><small>BUSINESS UNIT</small><b>Northern Trail Outfitters</b></span><svg class="ag-go dd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
-    <div class="ag-chat" id="ag-chat"><div class="ag-msg" id="ag-msg">Create an email and SMS campaign from this brief.</div><div class="ag-gen" id="ag-gen"><div class="ag-gh"><span class="ag-ring"></span>Generating...</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Analyzing brief and channels</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Defining audience segments</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Selecting content options</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Configuring delivery schedule</div></div><div class="ag-ans" id="ag-ans"><div class="ag-card">Updated the channel mix.</div><div class="ag-card">What is the message budget?</div></div></div>
-    <div class="ag-box"><textarea id="ag-input" placeholder="Describe your campaign..." rows="3"></textarea><button class="ag-send" id="ag-send" aria-label="Send" data-go-step="6"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="ag-chat" id="ag-chat"><div class="ag-msg" id="ag-msg">Create an email and SMS campaign from this brief.</div><div class="ag-gen" id="ag-gen"><div class="ag-gh"><span class="ag-ring"></span>Generating...</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Analyzing brief and channels</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Defining audience segments</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Selecting content options</div><div class="ag-ck"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Configuring delivery schedule</div></div><div class="ag-ans" id="ag-ans"><div class="ag-card">Updated the channel mix.</div><div class="ag-card">What is the message budget?</div></div><div class="ag-t2" id="ag-t2"><div class="ag-msg t2p">10,000</div><div class="ag-card t2p">Updated the budget.</div><div class="ag-gen2"><div class="ag-gh t2p"><span class="ag-ring"></span>Generating...</div><div class="ag-ck t2p"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Analyzing brief and channels</div><div class="ag-ck t2p"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Defining audience segments</div><div class="ag-ck t2p"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Generating segments</div><div class="ag-ck t2p"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Retrieving content</div></div></div></div>
+    <div class="ag-box"><textarea id="ag-input" placeholder="Describe your campaign..." rows="3"></textarea><button class="ag-send" id="ag-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     <p class="ag-foot">This tool uses generative AI. Review for accuracy before publishing.</p>
   </div>
 </section>
@@ -508,9 +517,11 @@ q('#ag-input').addEventListener('keydown', e => {
   if (typing) skipType = true; else typePrompt();
 });
 q('#ag-input').addEventListener('beforeinput', e => e.preventDefault());
+q('#ag-send').addEventListener('click', () => { if (!q('#ag-input').value.trim()) return; const n = q('#composer').classList.contains('done') ? 8 : 6; if (n > STEP) playStep(n); });
 
 // ---------- composer: send -> generating ----------
 function chat(on, n = 99, done = false) {   // n = how many parts are visible (message, generating line, then each check)
+  turn2(false);
   q('#composer').classList.toggle('chatting', on);
   q('#composer').classList.toggle('done', on && done);
   q('#ag-input').placeholder = on && done ? 'Enter budget amount' : 'Describe your campaign...';
@@ -525,6 +536,18 @@ async function sendPrompt(alive) {
   await wait(2600); if (!alive()) return; chat(true, 99, true);
 }
 
+// ---------- composer: second turn (budget answer -> generating again) ----------
+function turn2(on, n = 99) {
+  q('#composer').classList.toggle('t2', on);
+  document.querySelectorAll('.t2p').forEach((el, i) => el.classList.toggle('on', on && i < n));
+  if (on) { q('#ag-input').value = ''; q('#ag-input').blur(); q('#ag-input').placeholder = 'Describe your campaign...'; agReady(); }
+  const c = q('#ag-chat'); c.scrollTop = c.scrollHeight;
+}
+async function sendBudget(alive) {
+  turn2(true, 1);
+  for (const [ms, k] of [[700, 2], [700, 3], [800, 4], [900, 5], [900, 6], [900, 7]]) { await wait(ms); if (!alive()) return; turn2(true, k); }
+}
+
 // ---------- steps ----------
 const STEPS = [
   /* 0 */ { screen: 'home', set: () => { briefs(false); q('#page').scrollTop = 0; } },
@@ -535,6 +558,7 @@ const STEPS = [
   /* 5 */ { screen: 'agentic', press: '#ag-input', set: () => { briefs(false); chat(false); setBrief(true); q('#ag-input').value = PROMPT; agReady(); }, play: a => typePrompt(a) },
   /* 6 */ { screen: 'agentic', press: '#ag-send', set: () => { briefs(false); setBrief(true); chat(true, 99, true); }, play: a => sendPrompt(a) },
   /* 7 */ { screen: 'agentic', press: '#ag-input', set: () => { briefs(false); setBrief(true); chat(true, 99, true); q('#ag-input').value = BUDGET; agReady(); }, play: a => typePrompt(a) },
+  /* 8 */ { screen: 'agentic', press: '#ag-send', set: () => { briefs(false); setBrief(true); chat(true, 99, true); turn2(true); }, play: a => sendBudget(a) },
 ];
 function setStep(i) {                       // jump straight to step i (← key, restart, links)
   RUN++; STEP = i;

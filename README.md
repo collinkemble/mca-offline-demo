@@ -19,6 +19,7 @@ Use → to advance and ← to step back. You can mix clicks and arrow keys. → 
 | 6 | Click the prompt box and press any key: "Create an email and SMS campaign from this brief." types itself (press again to finish instantly) | `reference/07-prompt.png` |
 | 7 | Send: the prompt moves into a chat bubble, Generating... spins and the four checks appear one by one | `reference/08-generating.png` |
 | 8 | (after generating) Updated the channel mix / What is the message budget?; click the box and press any key: 10,000 types itself | `reference/09-budget.png` |
+| 9 | Send the budget: 10,000 bubble, Updated the budget., then Generating... with 4 checks (Analyzing brief and channels, Defining audience segments, Generating segments, Retrieving content) | `reference/10-generating-2.png` |
 
 ## Hosting (Heroku)
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL.
