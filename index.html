@@ -522,7 +522,7 @@ async function sendPrompt(alive) {
   chat(true, 1);
   await wait(500); if (!alive()) return; chat(true, 2);
   for (let k = 3; k <= 6; k++) { await wait(900); if (!alive()) return; chat(true, k); }
-  await wait(1100); if (!alive()) return; chat(true, 99, true);
+  await wait(2600); if (!alive()) return; chat(true, 99, true);
 }
 
 // ---------- steps ----------
