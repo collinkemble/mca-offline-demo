@@ -1,0 +1,17 @@
+# Marketing Cloud Offline Demo (Northern Trail Outfitters)
+
+A click-through demo of Salesforce Marketing Cloud (Lightning), rebuilt as real HTML/CSS. Text stays text and the layout is responsive.
+
+- `index.html`: hosted version (Heroku serves it at the app root).
+- `offline/mca-demo-offline.html`: single self-contained file. Double-click it to run with no internet connection.
+
+## Presenting
+Use → to advance and ← to step back. You can mix clicks and arrow keys. → on the last step starts over, and clicking the Salesforce logo returns to step 1.
+→ only scrolls when the next thing to click is out of view.
+
+| # | Step | Reference |
+|---|------|-----------|
+| 1 | Marketing app Home | `reference/01-home.png` |
+
+## Hosting (Heroku)
+The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL.
