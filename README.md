@@ -17,6 +17,7 @@ Use → to advance and ← to step back. You can mix clicks and arrow keys. → 
 | 4 | Briefs window (click Brief: Add): 2-second spinner, then the NTO Lapsed Customer Re-engagement brief | `reference/05-briefs-loading.png`, `reference/06-briefs.png` |
 | 5 | Use this brief: the Brief tile shows NTO Lapsed Customer Re-engagement | |
 | 6 | Click the prompt box and press any key: "Create an email and SMS campaign from this brief." types itself (press again to finish instantly) | `reference/07-prompt.png` |
+| 7 | Send: the prompt moves into a chat bubble, Generating... spins and the four checks appear one by one | `reference/08-generating.png` |
 
 ## Hosting (Heroku)
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL.
